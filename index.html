@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Leadership Roadmap - Prakhar Bansal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Notes Modal -->
+    <div id="notesModal" class="modal">
+        <div class="modal-content">
+            <h2>Add Your Notes</h2>
+            <p style="color: #718096; font-size: 14px;">Week: <span id="modalWeek"></span></p>
+            <p style="color: #718096; font-size: 14px;">Task: <span id="modalTask"></span></p>
+            <textarea id="notesTextarea" class="notes-input" placeholder="Enter your notes, learnings, or reflections here..."></textarea>
+            <div class="modal-actions">
+                <button class="btn-danger" onclick="closeNotesModal()">Cancel</button>
+                <button class="btn-success" onclick="saveNotes()">Save Notes</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="header">
+        <h1>🚀 12-Month AI Leadership Transformation Roadmap</h1>
+        <p><strong>Name:</strong> Prakhar Bansal, PMP</p>
+        <p><strong>Goal:</strong> Transition to AI Development Team Leadership</p>
+        <p><strong>Start Date:</strong> <span id="startDate"></span></p>
+        <p><strong>Target Completion:</strong> <span id="endDate"></span></p>
+        <div class="sync-status no-print">
+            <div class="sync-indicator" id="syncIndicator"></div>
+            <span id="syncStatus">Synced with Supabase</span>
+        </div>
+    </div>
+
+    <div class="progress-tracker no-print">
+        <h2>📊 Your Progress Dashboard</h2>
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progressBar">0%</div>
+        </div>
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-value" id="completedTasks">0</div>
+                <div class="stat-label">Tasks Completed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="totalTasks">0</div>
+                <div class="stat-label">Total Tasks</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="currentPhase">Phase 1</div>
+                <div class="stat-label">Current Phase</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="spentBudget">₹0</div>
+                <div class="stat-label">Budget Spent</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="controls no-print">
+        <button class="btn-primary" onclick="window.print()">🖨️ Print Roadmap</button>
+        <button class="btn-success" onclick="exportToCSV()">📥 Download as CSV</button>
+        <button class="btn-success" onclick="manualSync()">🔄 Sync Now</button>
+        <button class="btn-danger" onclick="resetProgress()">🗑️ Reset Progress</button>
+    </div>
+
+    <div class="phase">
+        <div class="phase-header">
+            <div>
+                <div class="phase-title">Phase 1: Foundations</div>
+                <div style="color: #718096; margin-top: 5px;">Months 1-3 | Build Core ML Literacy + Python Data Skills</div>
+            </div>
+            <div class="phase-meta">
+                <div class="phase-budget">Budget: ₹800-1,000</div>
+                <div style="color: #718096; margin-top: 5px;">13 weeks</div>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 5%;">✓</th>
+                    <th style="width: 10%;">Week</th>
+                    <th style="width: 30%;">Task / Learning Activity</th>
+                    <th style="width: 25%;">Action Items & Resources</th>
+                    <th style="width: 8%;">Hours</th>
+                    <th style="width: 8%;">Cost</th>
+                    <th style="width: 14%;">Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr data-task-index="0">
+                    <td><input type="checkbox" class="checkbox" onchange="updateProgress(this, 0)" data-cost="0"></td>
+                    <td class="week">Week 1</td>
+                    <td class="task-desc"><span class="priority-high">CRITICAL:</span> Setup & Environment Preparation</td>
+                    <td>
+                        • Install Anaconda/Python<br>
+                        • Create GitHub account<br>
+                        • Setup Kaggle account<br>
+                        • Create LinkedIn post announcing journey
+                    </td>
+                    <td>3-4</td>
+                    <td>₹0</td>
+                    <td><button class="add-note-btn" onclick="openNotesModal(0, 'Week 1', 'Setup & Environment')">📝 Note</button>
+                        <div class="notes-display" id="notes-0"></div>
+                    </td>
+                </tr>
+                <tr data-task-index="1">
+                    <td><input type="checkbox" class="checkbox" onchange="updateProgress(this, 1)" data-cost="0"></td>
+                    <td class="week">Week 1-2</td>
+                    <td class="task-desc">Python for Data Science - Part 1</td>
+                    <td>
+                        <a href="https://www.youtube.com/watch?v=LHBE6Q9XlzI" class="resource-link" target="_blank">FreeCodeCamp Data Analysis Course</a><br>
+                        • Learn pandas basics<br>
+                        • Practice with sample datasets<br>
+                        • Complete 3 exercises
+                    </td>
+                    <td>10-12</td>
+                    <td>₹0</td>
+                    <td><button class="add-note-btn" onclick="openNotesModal(1, 'Week 1-2', 'Python for Data Science')">📝 Note</button>
+                        <div class="notes-display" id="notes-1"></div>
+                    </td>
+                </tr>
+                <tr data-task-index="2">
+                    <td><input type="checkbox" class="checkbox" onchange="updateProgress(this, 2)" data-cost="0"></td>
+                    <td class="week">Week 3</td>
+                    <td class="task-desc">NumPy & Data Manipulation</td>
+                    <td>
+                        • Complete NumPy tutorials<br>
+                        • Practice array operations<br>
+                        • Work on Kaggle "Titanic" dataset<br>
+                        • Document learnings on GitHub
+                    </td>
+                    <td>8-10</td>
+                    <td>₹0</td>
+                    <td><button class="add-note-btn" onclick="openNotesModal(2, 'Week 3', 'NumPy & Data Manipulation')">📝 Note</button>
+                        <div class="notes-display" id="notes-2"></div>
+                    </td>
+                </tr>
+                <tr data-task-index="3">
+                    <td><input type="checkbox" class="checkbox" onchange="updateProgress(this, 3)" data-cost="0"></td>
+                    <td class="week">Week 4</td>
+                    <td class="task-desc">Data Visualization with Matplotlib</td>
+                    <td>
+                        • Learn matplotlib & seaborn<br>
+                        • Create 5 different chart types<br>
+                        • Visualize AIIMS-relevant data (if available)<br>
+                        • Share on LinkedIn
+                    </td>
+                    <td>6-8</td>
+                    <td>₹0</td>
+                    <td><button class="add-note-btn" onclick="openNotesModal(3, 'Week 4', 'Data Visualization')">📝 Note</button>
+                        <div class="notes-display" id="notes-3"></div>
+                    </td>
+                </tr>
+                <tr data-task-index="4">
+                    <td><input type="checkbox" class="checkbox" onchange="updateProgress(this, 4)" data-cost="800"></td>
+                    <td class="week">Week 5-8</td>
+                    <td class="task-desc"><span class="priority-high">CRITICAL:</span> Andrew Ng's ML Specialization (Coursera)</td>
+                    <td>
+                        <a href="https://www.coursera.org/specializations/machine-learning-introduction" class="resource-link" target="_blank">ML Specialization Course</a><br>
+                        • Apply for Financial Aid (takes 15 days)<br>
+                        • Complete all 3 courses<br>
+                        • Do ALL programming assignments<br>
+                        • Take detailed notes
+                    </td>
+                    <td>40-50</td>
+                    <td>₹800</td>
+                    <td><button class="add-note-btn" onclick="openNotesModal(4, 'Week 5-8', 'Andrew Ng ML Specialization')">📝 Note</button>
+                        <div class="notes-display" id="notes-4"></div>
+                    </td>
+                </tr>
+                <tr data-task-index="5">
+                    <td><input type="checkbox" class="checkbox" onchange="updateProgress(this, 5)" data-cost="0"></td>
+                    <td class="week">Week 9-10</td>
+                    <td class="task-desc">Kaggle Mini-Project 1: Classification</td>
+                    <td>
+                        • Choose healthcare dataset<br>
+                        • Build logistic regression model<br>
+                        • Evaluate & document results<br>
+                        • Push code to GitHub
+                    </td>
+                    <td>12-15</td>
+                    <td>₹0</td>
+                    <td><button class="add-note-btn" onclick="openNotesModal(5, 'Week 9-10', 'Kaggle Classification Project')">📝 Note</button>
+                        <div class="notes-display" id="notes-5"></div>
+                    </td>
+                </tr>
+                <tr data-task-index="6">
+                    <td><input type="checkbox" class="checkbox" onchange="updateProgress(this, 6)" data-cost="0"></td>
+                    <td class="week">Week 11-12</td>
+                    <td class="task-desc"><span class="priority-high">PROJECT:</span> AIIMS Predictive Analytics Pilot</td>
+                    <td>
+                        • Identify use case (appointment no-shows/resource utilization)<br>
+                        • Get anonymized data<br>
+                        • Build basic prediction model<br>
+                        • Document findings in report
+                    </td>
+                    <td>15-20</td>
+                    <td>₹0</td>
+                    <td><button class="add-note-btn" onclick="openNotesModal(6, 'Week 11-12', 'AIIMS Predictive Analytics')">📝 Note</button>
+                        <div class="notes-display" id="notes-6"></div>
+                    </td>
+                </tr>
+                <tr data-task-index="7">
+                    <td><input type="checkbox" class="checkbox" onchange="updateProgress(this, 7)" data-cost="0"></td>
+                    <td class="week">Week 13</td>
+                    <td class="task-desc">Phase 1 Review & LinkedIn Update</td>
+                    <td>
+                        • Review all Phase 1 learnings<br>
+                        • Write detailed LinkedIn post<br>
+                        • Update resume with new skills<br>
+                        • Plan Phase 2
+                    </td>
+                    <td>4-5</td>
+                    <td>₹0</td>
+                    <td><button class="add-note-btn" onclick="openNotesModal(7, 'Week 13', 'Phase 1 Review')">📝 Note</button>
+                        <div class="notes-display" id="notes-7"></div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="notes-section">
+            <h4>⚡ Phase 1 Success Criteria:</h4>
+            <ul>
+                <li>Can confidently manipulate data with pandas</li>
+                <li>Understand supervised learning fundamentals</li>
+                <li>Built & evaluated at least 2 ML models</li>
+                <li>Have 1 project on GitHub with documentation</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="phase">
+        <div class="phase-header">
+            <div>
+                <div class="phase-title">Phase 2: Predictive Analytics Deep Dive</div>
+                <div style="color: #718096; margin-top: 5px;">Months 4-6 | Build Production-Grade ML Skills</div>
+            </div>
+            <div class="phase-meta">
+                <div class="phase-budget">Budget: ₹1,000-2,000</div>
+                <div style="color: #718096; margin-top: 5px;">13 weeks</div>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 5%;">✓</th>
+                    <th style="width: 10%;">Week</th>
+                    <th style="width: 30%;">Task / Learning Activity</th>
+                    <th style="width: 25%;">Action Items & Resources</th>
+                    <th style="width: 8%;">Hours</th>
+                    <th style="width: 8%;">Cost</th>
+                    <th style="width: 14%;">Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr data-task-index="8">
+                    <td><input type="checkbox" class="checkbox" onchange="updateProgress(this, 8)" data-cost="0"></td>
+                    <td class="week">Week 14-15</td>
+                    <td class="task-desc">Google ML Crash Course</td>
+                    <td>
+                        <a href="https://developers.google.com/machine-learning/crash-course" class="resource-link" target="_blank">Google ML Crash Course</a><br>
+                        • Complete all modules<br>
+                        • Focus on feature engineering<br>
+                        • Practice exercises
+                    </td>
+                    <td>12-15</td>
+                    <td>₹0</td>
+                    <td><button class="add-note-btn" onclick="openNotesModal(8, 'Week 14-15', 'Google ML Crash Course')">📝 Note</button>
+                        <div class="notes-display" id="notes-8"></div>
+                    </td>
+                </tr>
+                <tr data-task-index="9">
+                    <td><input type="checkbox" class="checkbox" onchange="updateProgress(this, 9)" data-cost="0"></td>
+                    <td class="week">Week 16-18</td>
+                    <td class="task-desc">Fast.ai Practical Deep Learning Part 1</td>
+                    <td>
+                        <a href="https://course.fast.ai/" class="resource-link" target="_blank">Fast.ai Course</a><br>
+                        • Complete Lessons 1-7<br>
+                        • Build 3 models from scratch<br>
+                        • Document on blog/LinkedIn
+                    </td>
+                    <td>20-25</td>
+                    <td>₹0</td>
+                    <td><button class="add-note-btn" onclick="openNotesModal(9, 'Week 16-18', 'Fast.ai Deep Learning')">📝 Note</button>
+                        <div class="notes-display" id="notes-9"></div>
+                    </td>
+                </tr>
+                <tr data-task-index="10">
+                    <td><input type="checkbox" class="checkbox" onchange="updateProgress(this, 10)" data-cost="1000"></td>
+                    <td class="week">Week 19-22</td>
+                    <td class="task-desc"><span class="priority-high">CRITICAL:</span> MLOps Specialization (Coursera)</td>
+                    <td>
+                        <a href="https://www.coursera.org/specializations/machine-learning-engineering-for-production-mlops" class="resource-link" target="_blank">MLOps Course</a><br>
+                        • Apply for Financial Aid<br>
+                        • Learn model deployment<br>
+                        • Understand CI/CD for ML<br>
+                        • Model monitoring & versioning
+                    </td>
+                    <td>30-35</td>
+                    <td>₹1,000</td>
+                    <td><button class="add-note-btn" onclick="openNotesModal(10, 'Week 19-22', 'MLOps Specialization')">📝 Note</button>
+                        <div class="notes-display" id="notes-10"></div>
+                    </td>
+                </tr>
+                <tr data-task-index="11">
+                    <td><input type="checkbox" class="checkbox" onchange="updateProgress(this, 11)" data-cost="0"></td>
+                    <td class="week">Week 23</td>
+                    <td class="task-desc">Healthcare AI Research Week</td>
+                    <td>
+                        • Read 10 papers on Google Scholar<br>
+                        • Explore healthcare datasets (Kaggle/UCI)<br>
+                        • Connect with 20 healthcare AI professionals<br>
+                        • Identify 3 potential AIIMS projects
+                    </td>
+                    <td>8-10</td>
+                    <td>₹0</td>
+                    <td><button class="add-note-btn" onclick="openNotesModal(11, 'Week 23', 'Healthcare AI Research')">📝 Note</button>
+                        <div class="notes-display" id="notes-11"></div>
+                    </td>
+                </tr>
+                <tr data-task-index="12">
+                    <td><input type="checkbox" class="checkbox" onchange="updateProgress(this, 12)" data-cost="0"></td>
+                    <td class="week">Week 24-25</td>
+                    <td class="task-desc"><span class="priority-high">PROJECT 2:</span> Patient Readmission Prediction</td>
+                    <td>
+                        • Use public healthcare dataset<br>
+                        • Build end-to-end ML pipeline<br>
+                        • Deploy using Flask + AWS<br>
+                        • Create detailed documentation
+                    </td>
+                    <td>20-25</td>
+                    <td>₹0</td>
+                    <td><button class="add-note-btn" onclick="openNotesModal(12, 'Week 24-25', 'Patient Readmission Project')">📝 Note</button>
+                        <div class="notes-display" id="notes-12"></div>
+                    </td>
+                </tr>
+                <tr data-task-index="13">
+                    <td><input type="checkbox" class="checkbox" onchange="updateProgress(this, 13)" data-cost="0"></td>
+                    <td class="week">Week 26</td>
+                    <td class="task-desc"><span class="priority-high">PROJECT 3:</span> Resource Optimization Model</td>
+                    <td>
+                        • Build bed allocation predictor OR<br>
+                        • Staff scheduling optimizer<br>
+                        • Use optimization algorithms<br>
+                        • Present to AIIMS colleagues (informal)
+                    </td>
+                    <td>15-18</td>
+                    <td>₹0</td>
+                    <td><button class="add-note-btn" onclick="openNotesModal(13, 'Week 26', 'Resource Optimization')">📝 Note</button>
+                        <div class="notes-display" id="notes-13"></div>
+                    </td>
+                </tr>
+                <tr data-task-index="14">
+                    <td><input type="checkbox" class="checkbox" onchange="updateProgress(this, 14)" data-cost="0"></td>
+                    <td class="week">Week 26</td>
+                    <td class="task-desc">Phase 2 Portfolio Review</td>
+                    <td>
+                        • Clean up all GitHub repos<br>
+                        • Write LinkedIn case studies (3 projects)<br>
+                        • Update resume with ML projects<br>
+                        • Create personal portfolio website
+                    </td>
+                    <td>6-8</td>
+                    <td>₹0</td>
+                    <td><button class="add-note-btn" onclick="openNotesModal(14, 'Week 26', 'Phase 2 Review')">📝 Note</button>
+                        <div class="notes-display" id="notes-14"></div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="notes-section">
+            <h4>⚡ Phase 2 Success Criteria:</h4>
+            <ul>
+                <li>Have 3 end-to-end ML projects on GitHub</li>
+                <li>Understand MLOps fundamentals</li>
+                <li>Can deploy models to production</li>
+                <li>Active presence on LinkedIn (10+ posts)</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="phase">
+        <div class="phase-header">
+            <div>
+                <div class="phase-title">Phase 3: Team Leadership Skills</div>
+                <div style="color: #718096; margin-top: 5px;">Months 7-9 | AI Team Dynamics & Architecture</div>
+            </div>
+            <div class="phase-meta">
+                <div class="phase-budget">Budget: ₹0-500</div>
+                <div style="color: #718096; margin-top: 5px;">13 weeks</div>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 5%;">✓</th>
+                    <th style="width: 10%;">Week</th>
+                    <th style="width: 30%;">Task / Learning Activity</th>
+                    <th style="width: 25%;">Action Items & Resources</th>
+                    <th style="width: 8%;">Hours</th>
+                    <th style="width: 8%;">Cost</th>
+                    <th style="width: 14%;">Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr data-task-index="15">
+                    <td><input type="checkbox" class="checkbox" onchange="updateProgress(this, 15)" data-cost="0"></td>
+                    <td class="week">Week 27-28</td>
+                    <td class="task-desc">AI Product Management Fundamentals</td>
+                    <td>
+                        • Read "Building ML Powered Applications"<br>
+                        • Study AI product case studies<br>
+                        • Learn AI project scoping<br>
+                        • Understand AI success metrics
+                    </td>
+                    <td>12-15</td>
+                    <td>₹0-500</td>
+                    <td><button class="add-note-btn" onclick="openNotesModal(15, 'Week 27-28', 'AI Product Management')">📝 Note</button>
+                        <div class="notes-display" id="notes-15"></div>
+                    </td>
+                </tr>
+                <tr data-task-index="16">
+                    <td><input type="checkbox" class="checkbox" onchange="updateProgress(this, 16)" data-cost="0"></td>
+                    <td class="week">Week 29-30</td>
+                    <td class="task-desc">ML System Design</td>
+                    <td>
+                        • Watch ML system design interviews (YouTube)<br>
+                        • Practice designing scalable ML systems<br>
+                        • Learn about model serving architectures<br>
+                        • Study real-world ML infrastructure
+                    </td>
+                    <td>10-12</td>
+                    <td>₹0</td>
+                    <td><button class="add-note-btn" onclick="openNotesModal(16, 'Week 29-30', 'ML System Design')">📝 Note</button>
+                        <div class="notes-display" id="notes-16"></div>
+                    </td>
+                </tr>
+                <tr data-task-index="17">
+                    <td><input type="checkbox" class="checkbox" onchange="updateProgress(this, 17)" data-cost="0"></td>
+                    <td class="week">Week 31-32</td>
+                    <td class="task-desc">Understanding AI Team Structures</td>
+                    <td>
+                        • Learn ML Engineer vs Data Scientist roles<br>
+                        • Understand MLOps Engineer responsibilities<br>
+                        • Study how to evaluate AI talent<br>
+                        • Read 10 case studies of AI teams
+                    </td>
+                    <td>8-10</td>
+                    <td>₹0</td>
+                    <td><button class="add-note-btn" onclick="openNotesModal(17, 'Week 31-32', 'AI Team Structures')">📝 Note</button>
+                        <div class="notes-display" id="notes-17"></div>
+                    </td>
+                </tr>
+                <tr data-task-index="18">
+                    <td><input type="checkbox" class="checkbox" onchange="updateProgress(this, 18)" data-cost="0"></td>
+                    <td class="week">Week 33</td>
+                    <td class="task-desc"><span class="priority-high">CRITICAL:</span> AIIMS AI Pilot Proposal</td>
+                    <td>
+                        • Identify concrete AI opportunity at AIIMS<br>
+                        • Create business case & ROI analysis<br>
+                        • Draft technical proposal<br>
+                        • Present to leadership for approval
+                    </td>
+                    <td>12-15</td>
+                    <td>₹0</td>
+                    <td><button class="add-note-btn" onclick="openNotesModal(18, 'Week 33', 'AIIMS AI Pilot Proposal')">📝 Note</button>
+                        <div class="notes-display" id="notes-18"></div>
+                    </td>
+                </tr>
+                <tr data-task-index="19">
+                    <td><input type="checkbox" class="checkbox" onchange="updateProgress(this, 19)" data-cost="0"></td>
+                    <td class="week">Week 34-37</td>
+                    <td class="task-desc"><span class="priority-high">SHOWCASE PROJECT:</span> Lead AIIMS AI Pilot</td>
+                    <td>
+                        • Gather requirements (use PM skills)<br>
+                        • Build ML solution end-to-end<br>
+                        • Deploy to production/staging<br>
+                        • Set up monitoring & KPIs<br>
+                        • Document entire process
+                    </td>
+                    <td>40-50</td>
+                    <td>₹0</td>
+                    <td><button class="add-note-btn" onclick="openNotesModal(19, 'Week 34-37', 'Lead AIIMS AI Pilot')">📝 Note</button>
+                        <div class="notes-display" id="notes-19"></div>
+                    </td>
+                </tr>
+                <tr data-task-index="20">
+                    <td><input type="checkbox" class="checkbox" onchange="updateProgress(this, 20)" data-cost="0"></td>
+                    <td class="week">Week 38</td>
+                    <td class="task-desc">AI Leadership Networking Sprint</td>
+                    <td>
+                        • Connect with 50 AI leaders on LinkedIn<br>
+                        • Attend 3 AI webinars/meetups<br>
+                        • Request coffee chats with 5 AI managers<br>
+                        • Join AI Slack/Discord communities
+                    </td>
+                    <td>6-8</td>
+                    <td>₹0</td>
+                    <td><button class="add-note-btn" onclick="openNotesModal(20, 'Week 38', 'AI Leadership Networking')">📝 Note</button>
+                        <div class="notes-display" id="notes-20"></div>
+                    </td>
+                </tr>
+                <tr data-task-index="21">
+                    <td><input type="checkbox" class="checkbox" onchange="updateProgress(this, 21)" data-cost="0"></td>
+                    <td class="week">Week 39</td>
+                    <td class="task-desc">Phase 3 Milestone Review</td>
+                    <td>
+                        • Document AIIMS pilot results<br>
+                        • Write detailed case study<br>
+                        • Update resume & LinkedIn<br>
+                        • Create "AI Leadership Journey" presentation
+                    </td>
+                    <td>6-8</td>
+                    <td>₹0</td>
+                    <td><button class="add-note-btn" onclick="openNotesModal(21, 'Week 39', 'Phase 3 Review')">📝 Note</button>
+                        <div class="notes-display" id="notes-21"></div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="notes-section">
+            <h4>⚡ Phase 3 Success Criteria:</h4>
+            <ul>
+                <li>Led at least 1 real AI project at AIIMS</li>
+                <li>Can explain ML system architecture decisions</li>
+                <li>Understand how to build & evaluate AI teams</li>
+                <li>Strong network of 50+ AI professionals</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="phase">
+        <div class="phase-header">
+            <div>
+                <div class="phase-title">Phase 4: GenAI & Career Transition</div>
+                <div style="color: #718096; margin-top: 5px;">Months 10-12 | Cutting-Edge Skills + Job Search</div>
+            </div>
+            <div class="phase-meta">
+                <div class="phase-budget">Budget: ₹1,500-2,000</div>
+                <div style="color: #718096; margin-top: 5px;">13 weeks</div>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 5%;">✓</th>
+                    <th style="width: 10%;">Week</th>
+                    <th style="width: 30%;">Task / Learning Activity</th>
+                    <th style="width: 25%;">Action Items & Resources</th>
+                    <th style="width: 8%;">Hours</th>
+                    <th style="width: 8%;">Cost</th>
+                    <th style="width: 14%;">Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr data-task-index="22">
+                    <td><input type="checkbox" class="checkbox" onchange="updateProgress(this, 22)" data-cost="1000"></td>
+                    <td class="week">Week 40-42</td>
+                    <td class="task-desc">LLMs & GenAI Fundamentals</td>
+                    <td>
+                        <a href="https://www.deeplearning.ai/short-courses/" class="resource-link" target="_blank">DeepLearning.AI Courses</a><br>
+                        • "ChatGPT Prompt Engineering"<br>
+                        • "Building Systems with ChatGPT API"<br>
+                        • "LangChain for LLM Development"<br>
+                        • Complete all hands-on labs
+                    </td>
+                    <td>15-20</td>
+                    <td>₹1,000</td>
+                    <td><button class="add-note-btn" onclick="openNotesModal(22, 'Week 40-42', 'LLMs & GenAI')">📝 Note</button>
+                        <div class="notes-display" id="notes-22"></div>
+                    </td>
+                </tr>
+                <tr data-task-index="23">
+                    <td><input type="checkbox" class="checkbox" onchange="updateProgress(this, 23)" data-cost="500"></td>
+                    <td class="week">Week 43</td>
+                    <td class="task-desc">RAG & Vector Databases</td>
+                    <td>
+                        • Learn Retrieval Augmented Generation<br>
+                        • Explore Pinecone/Weaviate/ChromaDB<br>
+                        • Build simple RAG application<br>
+                        • Document learnings
+                    </td>
+                    <td>8-10</td>
+                    <td>₹500</td>
+                    <td><button class="add-note-btn" onclick="openNotesModal(23, 'Week 43', 'RAG & Vector Databases')">📝 Note</button>
+                        <div class="notes-display" id="notes-23"></div>
+                    </td>
+                </tr>
+                <tr data-task-index="24">
+                    <td><input type="checkbox" class="checkbox" onchange="updateProgress(this, 24)" data-cost="0"></td>
+                    <td class="week">Week 44-45</td>
+                    <td class="task-desc"><span class="priority-high">PROJECT:</span> Healthcare AI Chatbot</td>
+                    <td>
+                        • Build medical query chatbot using GPT-4/Claude<br>
+                        • Implement RAG with medical documents<br>
+                        • Deploy on Streamlit Cloud (free)<br>
+                        • Share on LinkedIn & GitHub
+                    </td>
+                    <td>15-20</td>
+                    <td>₹0</td>
+                    <td><button class="add-note-btn" onclick="openNotesModal(24, 'Week 44-45', 'Healthcare AI Chatbot')">📝 Note</button>
+                        <div class="notes-display" id="notes-24"></div>
+                    </td>
+                </tr>
+                <tr data-task-index="25">
+                    <td><input type="checkbox" class="checkbox" onchange="updateProgress(this, 25)" data-cost="0"></td>
+                    <td class="week">Week 46</td>
+                    <td class="task-desc"><span class="priority-high">PROJECT:</span> Medical Document Summarizer</td>
+                    <td>
+                        • Build document summarization tool<br>
+                        • Handle PDF medical reports<br>
+                        • Create user-friendly interface<br>
+                        • Deploy & document
+                    </td>
+                    <td>12-15</td>
+                    <td>₹0</td>
+                    <td><button class="add-note-btn" onclick="openNotesModal(25, 'Week 46', 'Document Summarizer')">📝 Note</button>
+                        <div class="notes-display" id="notes-25"></div>
+                    </td>
+                </tr>
+                <tr data-task-index="26">
+                    <td><input type="checkbox" class="checkbox" onchange="updateProgress(this, 26)" data-cost="0"></td>
+                    <td class="week">Week 47-48</td>
+                    <td class="task-desc">Thought Leadership Campaign</td>
+                    <td>
+                        • Write 5 detailed LinkedIn articles<br>
+                        • Share all GitHub projects<br>
+                        • Get endorsements from colleagues<br>
+                        • Build personal brand
+                    </td>
+                    <td>10-12</td>
+                    <td>₹0</td>
+                    <td><button class="add-note-btn" onclick="openNotesModal(26, 'Week 47-48', 'Thought Leadership')">📝 Note</button>
+                        <div class="notes-display" id="notes-26"></div>
+                    </td>
+                </tr>
+                <tr data-task-index="27">
+                    <td><input type="checkbox" class="checkbox" onchange="updateProgress(this, 27)" data-cost="0"></td>
+                    <td class="week">Week 49</td>
+                    <td class="task-desc">Resume & Portfolio Overhaul</td>
+                    <td>
+                        • Create AI-focused resume version<br>
+                        • Build portfolio website showcasing projects<br>
+                        • Prepare "AI Leadership" narrative<br>
+                        • Get resume reviewed by AI professionals
+                    </td>
+                    <td>8-10</td>
+                    <td>₹0</td>
+                    <td><button class="add-note-btn" onclick="openNotesModal(27, 'Week 49', 'Resume & Portfolio')">📝 Note</button>
+                        <div class="notes-display" id="notes-27"></div>
+                    </td>
+                </tr>
+                <tr data-task-index="28">
+                    <td><input type="checkbox" class="checkbox" onchange="updateProgress(this, 28)" data-cost="0"></td>
+                    <td class="week">Week 50-51</td>
+                    <td class="task-desc"><span class="priority-high">JOB SEARCH:</span> Application Blitz</td>
+                    <td>
+                        • Apply to 20+ AI PM/Engineering Manager roles<br>
+                        • Reach out to 30 recruiters<br>
+                        • Request referrals from network<br>
+                        • Practice AI interview questions
+                    </td>
+                    <td>15-20</td>
+                    <td>₹0</td>
+                    <td><button class="add-note-btn" onclick="openNotesModal(28, 'Week 50-51', 'Job Applications')">📝 Note</button>
+                        <div class="notes-display" id="notes-28"></div>
+                    </td>
+                </tr>
+                <tr data-task-index="29">
+                    <td><input type="checkbox" class="checkbox" onchange="updateProgress(this, 29)" data-cost="0"></td>
+                    <td class="week">Week 52</td>
+                    <td class="task-desc">Interview Preparation</td>
+                    <td>
+                        • Practice ML system design interviews<br>
+                        • Prepare behavioral stories (STAR format)<br>
+                        • Review all projects thoroughly<br>
+                        • Mock interviews with peers
+                    </td>
+                    <td>10-12</td>
+                    <td>₹0</td>
+                    <td><button class="add-note-btn" onclick="openNotesModal(29, 'Week 52', 'Interview Prep')">📝 Note</button>
+                        <div class="notes-display" id="notes-29"></div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="notes-section">
+            <h4>⚡ Phase 4 Success Criteria:</h4>
+            <ul>
+                <li>Built 2 GenAI applications deployed publicly</li>
+                <li>Strong personal brand on LinkedIn (5000+ connections)</li>
+                <li>Portfolio website with all projects</li>
+                <li>Active interviews for AI leadership roles</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="phase" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+        <div style="text-align: center; padding: 20px;">
+            <h2 style="margin: 0 0 15px 0; font-size: 28px;">🎯 Final Budget Summary</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 20px;">
+                <div style="background: rgba(255,255,255,0.2); padding: 20px; border-radius: 10px;">
+                    <div style="font-size: 32px; font-weight: bold;">₹800-1,000</div>
+                    <div style="opacity: 0.9; margin-top: 5px;">Phase 1</div>
+                </div>
+                <div style="background: rgba(255,255,255,0.2); padding: 20px; border-radius: 10px;">
+                    <div style="font-size: 32px; font-weight: bold;">₹1,000-2,000</div>
+                    <div style="opacity: 0.9; margin-top: 5px;">Phase 2</div>
+                </div>
+                <div style="background: rgba(255,255,255,0.2); padding: 20px; border-radius: 10px;">
+                    <div style="font-size: 32px; font-weight: bold;">₹0-500</div>
+                    <div style="opacity: 0.9; margin-top: 5px;">Phase 3</div>
+                </div>
+                <div style="background: rgba(255,255,255,0.2); padding: 20px; border-radius: 10px;">
+                    <div style="font-size: 32px; font-weight: bold;">₹1,500-2,000</div>
+                    <div style="opacity: 0.9; margin-top: 5px;">Phase 4</div>
+                </div>
+            </div>
+            <div style="margin-top: 30px; padding: 20px; background: rgba(255,255,255,0.2); border-radius: 10px;">
+                <div style="font-size: 42px; font-weight: bold;">₹3,300-5,500</div>
+                <div style="font-size: 18px; opacity: 0.9; margin-top: 5px;">Total 12-Month Investment</div>
+                <div style="font-size: 14px; opacity: 0.8; margin-top: 10px;">~₹275-460 per month</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/base.js"></script>
+</body>
+</html>
